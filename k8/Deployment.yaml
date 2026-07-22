@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: knicks-site
+  namespace: knicks
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: knicks
+
+  template:
+
+    metadata:
+      labels:
+        app: knicks
+
+    spec:
+      containers:
+        - name: website
+          image: knicks-site
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 80

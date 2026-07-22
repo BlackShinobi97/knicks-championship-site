@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: knicks-service
+  namespace: knicks
+
+spec:
+  selector:
+    app: knicks
+
+  ports:
+    - port: 80
+      targetPort: 80
+
+  type: ClusterIP
